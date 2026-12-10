@@ -1,24 +1,14 @@
-const lista = document.getElementById('lista');
-
-fetch('https://jsonplaceholder.typicode.com/users')
-  .then((response) => {
-    // Comprobar que la respuesta es correcta
-    if (!response.ok) {
-      throw new Error(`Error HTTP: ${response.status}`);
-    }
-    return response.json(); // Parsear a JSON
-  })
-  .then((data) => {
-    // Mostrar el array en consola
-    console.log('Datos recibidos:', data);
-
-    // Mostrar los usuarios en el HTML
-    data.forEach((user) => {
-      const li = document.createElement('li');
-      li.textContent = `${user.name} - ${user.email}`; //Usar ` para sanitizar las variables
-      lista.appendChild(li);
+// Solicitamos los usuarios.
+fetch("https://reqres.in/api/users?page=1")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log(data);
+    })
+    .catch(error => {
+        console.error(error);
     });
-  })
-  .catch((error) => {
-    console.error('Error en la petición:', error);
-  });
